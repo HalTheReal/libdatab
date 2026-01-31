@@ -1,5 +1,5 @@
-#ifndef MY_UDOUBLE
-#define MY_UDOUBLE
+#ifndef HTR_UDOUBLE
+#define HTR_UDOUBLE
 
 #include <ostream>
 #include <sstream>

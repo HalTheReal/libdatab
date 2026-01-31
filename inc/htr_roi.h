@@ -1,5 +1,5 @@
-#ifndef ROI_H
-#define ROI_H
+#ifndef HTR_ROI
+#define HTR_ROI
 
 #include <htr_spectrum.h>
 #include <htr_range.h>

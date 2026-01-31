@@ -1,5 +1,5 @@
-#ifndef TIME_H
-#define TIME_H
+#ifndef HTR_TIME
+#define HTR_TIME
 
 #include <string>
 #include <sstream>

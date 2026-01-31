@@ -1,5 +1,5 @@
-#ifndef MYTOOLS_H
-#define MYTOOLS_H
+#ifndef HTR_TOOLS
+#define HTR_TOOLS
 
 #include <math.h>
 #include <string>

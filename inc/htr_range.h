@@ -1,5 +1,5 @@
-#ifndef MY_RANGE_H
-#define MY_RANGE_H
+#ifndef HTR_RANGE
+#define HTR_RANGE
 
 #include <ostream>
 #include <sstream>

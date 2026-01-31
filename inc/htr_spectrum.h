@@ -1,5 +1,5 @@
-#ifndef SPECTRUM_H
-#define SPECTRUM_H
+#ifndef HTR_SPECTRUM
+#define HTR_SPECTRUM
 
 #include <string>
 #include <iostream>

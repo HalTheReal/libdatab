@@ -1,5 +1,5 @@
-#ifndef DATE_H
-#define DATE_H
+#ifndef HTR_DATE
+#define HTR_DATE
 
 #include <string>
 #include <sstream>

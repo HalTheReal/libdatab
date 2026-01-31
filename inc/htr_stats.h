@@ -1,5 +1,5 @@
-#ifndef MYSTATISTICS_H
-#define MYSTATISTICS_H
+#ifndef HTR_STATISTICS
+#define HTR_STATISTICS
 
 #include <algorithm>        // std::sort
 #include <math.h>

@@ -1,5 +1,5 @@
-#ifndef MY_MMZ
-#define MY_MMZ
+#ifndef HTR_MMZ
+#define HTR_MMZ
 
 #include <vector>
 #include <chrono>
