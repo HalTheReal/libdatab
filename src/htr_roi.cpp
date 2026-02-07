@@ -1,6 +1,6 @@
 #include <htr_roi.h>
 
-namespace Spectrometry {
+namespace htr::Spectrometry {
 
 BinRange::BinRange()
   : Range<int>()

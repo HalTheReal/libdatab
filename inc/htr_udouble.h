@@ -6,6 +6,8 @@
 #include <cmath>
 #include <stdexcept>    // Eccezioni
 
+namespace htr {
+
 class udouble {
   public:
     udouble();
@@ -40,5 +42,7 @@ std::ostream& operator << (std::ostream &stream, const udouble &ud);
 std::istream& operator >> (std::istream &stream, udouble &dt);
 
 udouble sqrt(const udouble &ud);
+
+}
 
 #endif

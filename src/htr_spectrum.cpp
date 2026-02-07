@@ -1,6 +1,6 @@
 #include "htr_spectrum.h"
 
-namespace Spectrometry {
+namespace htr::Spectrometry {
 
   Spectrum::Spectrum()
       : canali(0)

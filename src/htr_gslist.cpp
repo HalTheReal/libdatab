@@ -1,6 +1,6 @@
 #include "htr_gslist.h"
 
-namespace Spectrometry {
+namespace htr::Spectrometry {
 
 std::vector <int> toHistogram(const std::vector<TimeEnergy> &evl, std::size_t channels) {
   std::vector <int> hist(channels, 0);

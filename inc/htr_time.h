@@ -11,81 +11,86 @@
 #include <htr_tools.h>
 #include <htr_range.h>
 
-namespace Epoch {
+namespace htr::Epoch {
 
-  class TimeZone {
-    public:
-      TimeZone();
-      TimeZone(int hr, unsigned mnt = 0);
+class TimeZone {
+  public:
+    TimeZone();
+    TimeZone(int hr, unsigned mnt = 0);
 
-      int hour() const;
-      int mnt() const;
-      bool isAfterUTC() const;
-    private:
-      int hours;
-      int minutes;
-      bool isValid() const;
-  };
+    int hour() const;
+    int mnt() const;
+    bool isAfterUTC() const;
+  private:
+    int hours;
+    int minutes;
+    bool isValid() const;
+};
 
-  bool operator == (const TimeZone &tz1, const TimeZone &tz2);
-  bool operator != (const TimeZone &tz1, const TimeZone &tz2);
-  bool operator < (const TimeZone &tz1, const TimeZone &tz2);
-  bool operator <= (const TimeZone &tz1, const TimeZone &tz2);
-  bool operator > (const TimeZone &tz1, const TimeZone &tz2);
-  bool operator >= (const TimeZone &tz1, const TimeZone &tz2);
+bool operator == (const TimeZone &tz1, const TimeZone &tz2);
+bool operator != (const TimeZone &tz1, const TimeZone &tz2);
+bool operator < (const TimeZone &tz1, const TimeZone &tz2);
+bool operator <= (const TimeZone &tz1, const TimeZone &tz2);
+bool operator > (const TimeZone &tz1, const TimeZone &tz2);
+bool operator >= (const TimeZone &tz1, const TimeZone &tz2);
 
-  std::ostream& operator << (std::ostream &stream, const TimeZone &tm);
+std::ostream& operator << (std::ostream &stream, const TimeZone &tm);
 
-  int toInt(const TimeZone& tz);
-  std::string to_string(const TimeZone &tz);
+int toInt(const TimeZone& tz);
+std::string to_string(const TimeZone &tz);
   
-  const TimeZone UTC;
-  const TimeZone CET(1);
-  const TimeZone CEST(2);
+const TimeZone UTC;
+const TimeZone CET(1);
+const TimeZone CEST(2);
 
-  class Time {
-    public:
-      Time();
-      Time(int secs, TimeZone tz = UTC);
-      Time(int hs, int ms, int ss, TimeZone tz = UTC);
+class Time {
+  public:
+    Time();
+    Time(int secs, TimeZone tz = UTC);
+    Time(int hs, int ms, int ss, TimeZone tz = UTC);
 
-      int hour() const;
-      int mnt() const;
-      int sec() const;
-      TimeZone zone() const;
+    int hour() const;
+    int mnt() const;
+    int sec() const;
+    TimeZone zone() const;
       
-      Time& addSec(int secs);
+    Time& addSec(int secs);
 
-    private:
-      int hours;
-      int minutes;
-      int seconds;
-      TimeZone timezone;
+  private:
+    int hours;
+    int minutes;
+    int seconds;
+    TimeZone timezone;
 
-      bool isValid() const;
-  };
+    bool isValid() const;
+};
 
-  Time toTimeZone(Time tm, const TimeZone& tz);
-  Time toUTC(Time tm);
-  int toInt(const Time &tm);
+Time toTimeZone(Time tm, const TimeZone& tz);
+Time toUTC(Time tm);
+int toInt(const Time &tm);
 
-  bool operator == (const Time &tm1, const Time &tm2);
-  bool operator != (const Time &tm1, const Time &tm2);
-  bool operator < (const Time &tm1, const Time &tm2);
-  bool operator <= (const Time &tm1, const Time &tm2);
-  bool operator > (const Time &tm1, const Time &tm2);
-  bool operator >= (const Time &tm1, const Time &tm2);
+bool operator == (const Time &tm1, const Time &tm2);
+bool operator != (const Time &tm1, const Time &tm2);
+bool operator < (const Time &tm1, const Time &tm2);
+bool operator <= (const Time &tm1, const Time &tm2);
+bool operator > (const Time &tm1, const Time &tm2);
+bool operator >= (const Time &tm1, const Time &tm2);
 
-  std::ostream& operator << (std::ostream &stream, const Time &tm);
-  std::istream& operator >> (std::istream &stream, Time &tm);
+std::ostream& operator << (std::ostream &stream, const Time &tm);
+std::istream& operator >> (std::istream &stream, Time &tm);
 
-  std::string to_string(const Time &tm);
-  Time strToTime(const std::string &str);
+std::string to_string(const Time &tm);
+Time strToTime(const std::string &str);
 
 }
+
+// These are template specializations that should go just in the basic namespace
+namespace htr {
 
 int width(const Range<Epoch::Time> &rng);
 template <>
 Range<Epoch::Time>& shift<Epoch::Time>(Range<Epoch::Time> &rng, int sec);
+
+}
 
 #endif

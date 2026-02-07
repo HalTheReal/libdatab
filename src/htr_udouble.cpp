@@ -1,5 +1,7 @@
 #include "htr_udouble.h"
 
+namespace htr {
+
 udouble::udouble()
   : value(0)
   , uncert(0)
@@ -35,27 +37,27 @@ udouble & udouble::unc(double newunc) {
 
 udouble & udouble::operator +=(const udouble &rhs) {
   value += rhs.val();
-  uncert = sqrt(pow(uncert, 2) + pow(rhs.unc(), 2));
+  uncert = std::sqrt(std::pow(uncert, 2) + std::pow(rhs.unc(), 2));
   return *this;
 }
 
 udouble & udouble::operator -=(const udouble &rhs) {
   value -= rhs.val();
-  uncert = sqrt(pow(uncert, 2) + pow(rhs.unc(), 2));
+  uncert = std::sqrt(std::pow(uncert, 2) + std::pow(rhs.unc(), 2));
   return *this;
 }
 
 udouble & udouble::operator *=(const udouble &rhs) {
-  uncert = pow(rhs.val(), 2) * pow(uncert, 2) + pow(value, 2) * pow(rhs.unc(), 2);
-  uncert = sqrt(uncert);
+  uncert = std::pow(rhs.val(), 2) * std::pow(uncert, 2) + std::pow(value, 2) * std::pow(rhs.unc(), 2);
+  uncert = std::sqrt(uncert);
   value *= rhs.val();
   return *this;
 }
 
 udouble & udouble::operator /=(const udouble &rhs) {
-  uncert =  pow(uncert, 2) / pow(rhs.val(), 2) +
-            pow(value, 2) * pow(rhs.unc(), 2) / pow(rhs.val(), 4);
-  uncert = sqrt(uncert);
+  uncert =  std::pow(uncert, 2) / std::pow(rhs.val(), 2) +
+            std::pow(value, 2) * std::pow(rhs.unc(), 2) / std::pow(rhs.val(), 4);
+  uncert = std::sqrt(uncert);
   value /= rhs.val();
   return *this;
 }
@@ -141,7 +143,9 @@ std::ostream& operator << (std::ostream &stream, const udouble &ud) {
 }
 
 udouble sqrt(const udouble &ud) {
-    double newVal = sqrt(ud.val());
-    double newUnc = ud.unc() / (2 * sqrt(ud.val()));
+    double newVal = std::sqrt(ud.val());
+    double newUnc = ud.unc() / (2 * std::sqrt(ud.val()));
     return udouble(newVal, newUnc);
+}
+
 }

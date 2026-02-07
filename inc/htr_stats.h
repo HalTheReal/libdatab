@@ -4,7 +4,7 @@
 #include <algorithm>        // std::sort
 #include <math.h>
 
-namespace Stats {
+namespace htr::Stats {
 
   template <typename InputIterator>
     typename std::iterator_traits<InputIterator>::value_type mean(InputIterator first, InputIterator last) {

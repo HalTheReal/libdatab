@@ -4,7 +4,7 @@
 #include <vector>
 #include <algorithm>    //  std::sort
 
-namespace Epoch {
+namespace htr::Epoch {
 
 template <typename T, typename V>
 class TimeData {

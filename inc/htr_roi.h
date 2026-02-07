@@ -4,7 +4,7 @@
 #include <htr_spectrum.h>
 #include <htr_range.h>
 
-namespace Spectrometry {
+namespace htr::Spectrometry {
 
 class BinRange : public Range<int> {
   public:

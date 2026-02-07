@@ -1,5 +1,7 @@
 #include "htr_calibration.h"
 
+namespace htr::Spectrometry {
+
 double NaI(const Spectrometry::Spectrum &sp, double mC, double qC) {
   std::vector <double> egy {1460, 2614};
   double points = 0;
@@ -70,3 +72,4 @@ MMZ::Line CeBr3Cal(const Spectrometry::Spectrum &sp, double minM, double maxM, d
   return annealingCal(sp, minM, maxM, minQ, maxQ, CeBr3);
 }
 
+}

@@ -8,7 +8,7 @@
 #include <iostream>       // DA RIMUOVERE
 #include <stdexcept>
 
-namespace MMZ {
+namespace htr::MMZ {
 
 class Function {
   public:

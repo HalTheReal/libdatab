@@ -5,6 +5,8 @@
 #include <sstream>
 #include <utility>    // std::swap
 
+namespace htr {
+
 template <typename T>
 class Range {
   public:
@@ -122,6 +124,8 @@ std::istream& operator >> (std::istream &stream, Range<T> &rng) {
   }
   rng = Range<T>(lower, upper);
   return stream;
+}
+
 }
 
 #endif

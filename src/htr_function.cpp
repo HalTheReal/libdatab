@@ -1,6 +1,6 @@
 #include "htr_function.h"
 
-namespace MMZ {
+namespace htr::MMZ {
 
 Function::Function()
   : parameters(0)
